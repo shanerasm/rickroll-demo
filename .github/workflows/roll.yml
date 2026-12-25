@@ -6,26 +6,16 @@ on:
 
 jobs:
   roll:
-    runs-on: ubuntu-latest
+    # self-hosted runner on mac-studio: lives on the LAN and the tailnet,
+    # so the chaos-3 blast ssh's to 100.102.14.87 from inside the tailnet.
+    runs-on: rick
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: install yt-dlp for runner audio
-        run: pip install yt-dlp
-      # chaos 3: a GitHub-hosted runner ssh's over the public internet into a
-      # tailscale funnel endpoint and plays the song on the Studio's speakers
       - uses: shanerasm/rickroll-action@v1
         with:
           chaos_level: "3"
           audio: "1"
           audio_seconds: "20"
-          lan_host: "shanes-mac-studio.tail9a7a14.ts.net"
-          lan_port: "443"
+          lan_host: "100.102.14.87"
           lan_user: "shaner"
-          lan_ssh_key: |
-            -----BEGIN OPENSSH PRIVATE KEY-----
-            b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
-            QyNTUxOQAAACC+B4/javcnjM5v+C+d9jP0ruAXgKdWOfdLPfUOgKgZMAAAAKDj6sU74+rF
-            OwAAAAtzc2gtZWQyNTUxOQAAACC+B4/javcnjM5v+C+d9jP0ruAXgKdWOfdLPfUOgKgZMA
-            AAAECfuXCJvlN7U+xCffnvYOcr7UwlH84btW6VC6/OOamAGb4Hj+Nq9yeMzm/4L532M/Su
-            4BeAp1Y590s99Q6AqBkwAAAAGXJpY2tyb2xsLWJsYXN0QG1hYy1zdHVkaW8BAgME
-            -----END OPENSSH PRIVATE KEY-----
+          lan_ssh_key: ${{ secrets.RICK_SSH_KEY }}
