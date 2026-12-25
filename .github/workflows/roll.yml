@@ -1,0 +1,19 @@
+name: roll
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  roll:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # hosted ubuntu images ship ffmpeg but not yt-dlp; install it for real audio
+      - name: install yt-dlp for runner audio
+        run: pip install yt-dlp
+      - uses: shanerasm/rickroll-action@v1
+        with:
+          chaos_level: "1"
+          audio: "1"
+          audio_seconds: "15"
